@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>World GeoHistoGram in 3D · Ali-Adeeb Abbas</title>
+<meta name="description" content="5,500 years of states and empires in 3D. Regions run west to east, time runs into the distance, and height is each polity's share of world GDP, population, or land.">
+<meta property="og:title" content="World GeoHistoGram in 3D">
+<meta property="og:description" content="5,500 years of states and empires. Height is share of world GDP, population, or land.">
+<meta property="og:image" content="https://ali-adeeb.com/ideas/geogram/preview.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b080b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 28 L9 14 L13 20 L18 6 L23 18 L26 13 L30 28 Z' fill='%23ff7a18'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="geogram.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+
+<header class="brand">
+  <nav class="crumb"><a href="/">Ali-Adeeb Abbas</a><span>·</span><a href="/ideas/">Ideas</a></nav>
+  <h1>World GeoHistoGram <em>in 3D</em></h1>
+  <p id="blurb">Height is each polity’s share of the world economy.</p>
+</header>
+
+<div class="controls">
+  <div class="seg" id="metricSeg" role="group" aria-label="Height shows">
+    <button type="button" data-m="gdp" class="on">GDP share</button>
+    <button type="button" data-m="pop">Population</button>
+    <button type="button" data-m="area">Territory</button>
+    <button type="button" data-m="flat">Original 2D</button>
+  </div>
+  <div class="views">
+    <button type="button" class="chip" id="btnOverview">Overview</button>
+    <button type="button" class="chip" id="btnTop">Top-down</button>
+    <button type="button" class="chip" id="btnFollow" aria-pressed="false">Ride the scanner</button>
+    <button type="button" class="chip" id="btnAbout">About</button>
+  </div>
+</div>
+
+<aside id="rank" class="panel" aria-live="polite">
+  <button type="button" id="rankToggle" class="rank-head">
+    <span class="k">In</span> <span id="rankYear" class="yr">1 CE</span>
+    <span class="what">by <span id="rankWhat">share of world GDP</span></span>
+  </button>
+  <ol id="rankList"></ol>
+</aside>
+
+<aside id="card" class="panel" hidden>
+  <div class="ctop">
+    <span class="sw"></span>
+    <div class="ctitle">
+      <h2 class="cname"></h2>
+      <p class="cmeta"></p>
+    </div>
+    <button type="button" class="x" aria-label="Close">×</button>
+  </div>
+  <p class="cnote"></p>
+  <div class="cstats"></div>
+  <p class="cest" hidden>Figures this old are rough estimates.</p>
+  <div class="cfoot">
+    <div class="clineage"></div>
+    <button type="button" class="cfly">Fly here</button>
+  </div>
+</aside>
+
+<div id="tip" class="tip" hidden><span class="tn"></span><span class="tv"></span></div>
+
+<footer class="timebar">
+  <div id="bigYear" class="bigyear">1 CE</div>
+  <button type="button" id="play" aria-label="Play through time"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l11-6.5z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+  <div id="track" role="slider" tabindex="0" aria-label="Year" aria-valuemin="-3500" aria-valuemax="2025" aria-valuenow="1">
+    <canvas id="stream"></canvas>
+    <div id="cursor"></div>
+    <div id="ticks"></div>
+  </div>
+</footer>
+
+<p class="hint">Drag to orbit · scroll or pinch to zoom · right-drag to pan · click a ridge</p>
+
+<div id="about" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="aboutTitle">What you’re looking at</h2>
+    <p>This is a 3D take on the <a href="https://vividmaps.com/world-geohistogram/">World GeoHistoGram</a>, a 2010 teaching chart from the Michigan Geographic Alliance at Central Michigan University. The original uses both axes of the page: regions run <b>west to east</b>, and time runs from 7000 BCE up to the present. Here those two axes lie on the ground, with the present nearest you, and the third dimension is free for something else.</p>
+    <p>The question was simple: if one axis is where and another is when, what if <b>height</b> showed how much each state mattered, measured the way we measure countries today?</p>
+    <h3>The metrics</h3>
+    <ul>
+      <li><b>GDP share</b>: share of world economic output. From 1 CE to 2008 these follow the Maddison Project’s historical estimates, and 2025 uses IMF purchasing-power figures. Where no such estimate exists (most of the ancient world), I assume output tracked population, as it roughly did in farming economies.</li>
+      <li><b>Population</b>: share of everyone alive at the time. Ancient figures are uncertain. For contested cases like Achaemenid Persia I use middle-of-the-range estimates.</li>
+      <li><b>Territory</b>: land area at the polity’s peak, in million km², from the standard empire-size compilations (Taagepera, Turchin and others).</li>
+      <li><b>Original 2D</b> flattens everything back into the footprint of the original chart.</li>
+    </ul>
+    <h3>How to read it</h3>
+    <p>Each ridge is one state, empire or civilization, at its peak value scaled by how it rose and fell. Colonial empires appear as several ridges of the same color in every region they ruled. The time axis is compressed toward the past, as in the original, so a centimeter of ancient history covers more years than a centimeter of modern history. Faint lines on the ridges and floor mark centuries.</p>
+    <p>The timeline at the bottom stacks every polity’s value over time. Drag it or press play to sweep the scanner through history. The panel on the right ranks whoever is largest at that moment.</p>
+    <h3>Caveats</h3>
+    <p>Every number here is approximate, and before 1 CE most are informed guesses. Civilizations of city-states (Sumer, Greece, the Maya) were never single states. For cultures (Celts, Vikings, Aboriginal Australia) only population is shown. Values between known points are interpolated. Read the shapes, not the decimals.</p>
+    <p class="fine">Built with three.js. Keys: <kbd>1</kbd>–<kbd>4</kbd> switch metric, <kbd>Space</kbd> plays, <kbd>←</kbd> <kbd>→</kbd> scrub, <kbd>Esc</kbd> clears. Links like <code>#pop/1820/qing</code> open a specific view.</p>
+  </div>
+</div>
+
+<div id="fallback" hidden>
+  <p>This page needs WebGL, which your browser doesn’t seem to have enabled.</p>
+  <p><a href="https://vividmaps.com/world-geohistogram/">See the original World GeoHistoGram</a> · <a href="/">Back to ali-adeeb.com</a></p>
+</div>
+<noscript><div id="noscript">This page needs JavaScript and WebGL. <a href="https://vividmaps.com/world-geohistogram/">See the original chart</a>.</div></noscript>
+</body>
+</html>
