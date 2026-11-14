@@ -21,13 +21,14 @@
         <a href="https://github.com/adeeb10abbas">GitHub</a>
         <a href="https://www.linkedin.com/in/adeeb10abbas/">LinkedIn</a>
         <a href="blog/">Writing</a>
+        <a href="media/Ali-Adeeb-Abbas-CV.pdf">CV (PDF)</a>
       </p>
     </div>
   </div>
 
   <p>I build and study robot foundation policies at <a href="https://www.gm.com/">General Motors</a>, and I am finishing a PhD at Northeastern's <a href="https://robot.neu.edu/">RIVeR Lab</a> with <a href="https://robot.neu.edu/author/taskin-padir/">Taşkın Padır</a>. I live in Boston.</p>
   <p>Robot foundation models are where language models were a few years ago: large, capable, and not well understood. I want to understand them well enough to trust them. That means asking what a policy actually knows about the world and about language, where that knowledge lives inside the network, and <a href="blog/same-goal-different-words/">how it fails</a>. It means building evaluations that measure what we care about rather than what is easy to score. And it means finding ways to change what a policy does that are more surgical than retraining it.</p>
-  <p>Lately that work runs through world-action models, which imagine the future before they act, and through the gap between what a model predicts and what it does.</p>
+  <p>Lately that work runs through world-action models, which imagine the future before they act, and through the gap between what a model predicts and what it does. In <a href="https://ali-adeeb.com/weightsmith/">WeightSmith</a>, I study whether a better-worded instruction can be distilled directly into a robot policy’s weights, so the original instruction works without retraining.</p>
   <p>Before GM I was an Applied Scientist at the Boston Dynamics AI Institute, now the <a href="https://rai-inst.com/">RAI Institute</a>, and I interned at <a href="https://www.amazon.science/research-areas/robotics">Amazon Robotics</a> and <a href="https://www.tri.global/">Toyota Research Institute</a>. I studied computer engineering at <a href="https://drexel.edu/">Drexel</a>.</p>
   <figure>
     <div class="wide"><img src="media/hug.jpg" alt="Ali-Adeeb Abbas hugging a robot at Toyota Research Institute"></div>
@@ -52,6 +53,16 @@
 
   <h2>Research</h2>
   <ol>
+    <li class="pub">
+      <div class="media"><video src="https://ali-adeeb.com/weightsmith/assets/video/cube_then_banana.mp4" poster="https://ali-adeeb.com/weightsmith/assets/video/cube_then_banana.jpg" muted loop playsinline preload="metadata" aria-label="WeightSmith: original and weight-edited robot policies performing the same task"></video></div>
+      <div>
+        <span class="t">Distilling Instructions into Weights: Closed-Form Edits Fix a Robot Policy's Misreading</span>
+        <span class="g">WeightSmith distils a clearer instruction into policy weights with a closed-form edit. On a simulated π0.5 manipulation task, success rises from 27 to 106 of 128 held-out runs, without changing the original instruction. We also test where edits fail and when they harm other tasks.</span>
+        <span class="m">A.-A. Abbas, E. Seraj. arXiv preprint, 2026.<br>
+        <a href="https://arxiv.org/abs/2611.11894">arXiv</a><a href="https://ali-adeeb.com/weightsmith/">site</a><a href="https://github.com/adeeb10abbas/weightsmith">code</a><a href="https://ali-adeeb.com/weightsmith/explore.html">results</a></span>
+      </div>
+    </li>
+
     <li class="pub">
       <div class="media"><video src="media/same-goal.mp4" poster="media/same-goal-poster.jpg" muted loop playsinline preload="metadata"></video></div>
       <div>
@@ -116,6 +127,7 @@
 
   <h2>Code</h2>
   <ul>
+    <li class="proj"><a href="https://github.com/adeeb10abbas/weightsmith"><b>WeightSmith</b></a> <span>closed-form instruction distillation and paired, held-out evaluation of robot policy weight edits.</span></li>
     <li class="proj"><a href="https://github.com/adeeb10abbas/steerable"><b>steerable</b></a> <span>matched language interventions for VLAs and world-action models on DROID and RoboTwin, with every rollout kept.</span></li>
     <li class="proj"><a href="https://github.com/adeeb10abbas/BitWAM"><b>BitWAM</b></a> <span>1.58-bit vision-language-action policies with BitNet quantization.</span></li>
     <li class="proj"><a href="https://github.com/adeeb10abbas/ros2-docker-dev"><b>ros2-docker-dev</b></a> <span>ROS 1 and 2 with GUI support in Docker, without the hassle.</span></li>
